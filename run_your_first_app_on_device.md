@@ -75,5 +75,3 @@ pip3 install mpremote
 ## Congratulations!
 
 You have successfully built and deployed your first interactive graphical application on an ESP32 device using SemiBlock.
-
-👉 **[Next: Writing Event-Driven Code](./writing_event_driven_code.md)**

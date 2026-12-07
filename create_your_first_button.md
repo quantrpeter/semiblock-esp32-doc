@@ -66,4 +66,6 @@ def btn2_click(e):
     print("btn2 clicked", count)
 ```
 
-1. **Run on Device:** Click **Run** in the toolbar or Device sidebar to upload and execute the updated application on your ESP32 board. Tapping **Reset** will now immediately reset the on-screen counter to `Clicked 0 times`.
+**Run on Device:** Click **Run** in the toolbar or Device sidebar to upload and execute the updated application on your ESP32 board. Tapping **Reset** will now immediately reset the on-screen counter to `Clicked 0 times`.
+
+> ![](img/reset_video.gif){width=inherit}

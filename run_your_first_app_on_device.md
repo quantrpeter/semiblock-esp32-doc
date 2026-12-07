@@ -75,3 +75,5 @@ pip3 install mpremote
 ## Congratulations!
 
 You have successfully built and deployed your first interactive graphical application on an ESP32 device using SemiBlock.
+
+**[Next: Create Your First Button](create_your_first_button.md)**

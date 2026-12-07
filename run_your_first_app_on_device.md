@@ -4,7 +4,7 @@ Now that your initial project is ready and you are familiar with the SemiBlock G
 
 ## Prerequisites
 
-> ![](img/ESP32-S3.jpg){width=200}
+> ![](img/ESP32-S3.jpg){width=200px}
 
 * A compatible ESP32 board (such as the **Waveshare ESP32-S3-Touch-LCD-3.5B**) and a USB data cable.
 

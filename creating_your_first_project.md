@@ -91,6 +91,6 @@ If you accidentally enter an invalid or incorrect API key, you can easily reset 
 
 ## Next Steps
 
-Now that your project workspace is set up, let us take a closer look at the visual designer tools and panels.
+You have successfully built and deployed your first interactive graphical application on an ESP32 device using SemiBlock.
 
-👉 **[Next: Familiarising Yourself with the GUI](familiar_with_the_gui.md)**
+👉 **[Next: Create Your First Button](create_your_first_button.md)**

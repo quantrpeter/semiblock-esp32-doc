@@ -5,3 +5,4 @@
 - [Getting Your API Key](getting_your_api_key.md)
 - [Creating Your First Project](creating_your_first_project.md)
 - [Familiarising Yourself with the GUI](familiarising_yourself_with_the_gui.md)
+- [Run Your First App on Device](run_your_first_app_on_device.md)

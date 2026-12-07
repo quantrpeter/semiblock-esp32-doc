@@ -82,4 +82,4 @@ The right sidebar lets you fine-tune whichever component—or the base Form itse
 
 Now that you know your way around the SemiBlock GUI Builder, you are ready to build your first interactive feature by connecting UI controls to MicroPython events.
 
-**[Next: Run Your First App on Device](run_your_first_app_on_device.md)**
+👉 **[Next: Run Your First App on Device](run_your_first_app_on_device.md)**

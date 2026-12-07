@@ -93,4 +93,4 @@ If you accidentally enter an invalid or incorrect API key, you can easily reset 
 
 You have successfully built and deployed your first interactive graphical application on an ESP32 device using SemiBlock.
 
-**[Next: Familiarising Yourself with the GUI](familiarising_yourself_with_the_gui.md)**
+👉 **[Next: Familiarising Yourself with the GUI](familiarising_yourself_with_the_gui.md)**

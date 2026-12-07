@@ -30,13 +30,27 @@ With your API key copied and ready, you can now initialise your very first SemiB
 
 2. Paste your copied API key into the input box and press **Enter**.
 
-### Step 4: Choose a Project Folder
+### Step 4: Configure Your Project Settings
 
-1. A file explorer dialogue window will open.
+Once authorised, the **New SemiBlock ESP32 Project** setup screen will open inside the editor, allowing you to configure your starting template, target hardware, and storage path:
 
-2. Navigate to your preferred directory, create or select an empty folder where you would like to store your application files, and click **Select Folder**.
+> ![](img/create_project.png){width=inherit}
 
-3. Visual Studio Code will automatically generate the initial SemiBlock ESP32 project structure and open your workspace.
+> **Note:** In this tutorial, **Blank project** and **Waveshare ESP32-S3-Touch-LCD-3.5B** will be selected as examples.
+
+1. **Start with (Project Template):**
+   * **Blank project:** Creates a single form containing a starter label and button—ideal for building your application from scratch on any supported board.
+   * **M5Stack Tab 5 Demo:** Generates a comprehensive four-page dashboard showcasing every available control (buttons, switches, sliders, gauges, text inputs, timers, battery, and motion data).
+
+2. **Board:**
+   * Select your target ESP32 hardware model, such as **Waveshare ESP32-S3-Touch-LCD-3.5B** or **M5Stack Tab5 (ESP32-P4)**.
+
+3. **Name and location:**
+   * **Project name:** Enter a name for your application (e.g., `MyFirstApp`).
+   * **Location:** Click **Browse...** to select the parent directory where your project folder will be created.
+
+4. **Create Project:**
+   * Review the target directory path displayed beneath the Location field, then click **Create project** to generate your workspace.
 
 ## Verifying Your Project Workspace
 

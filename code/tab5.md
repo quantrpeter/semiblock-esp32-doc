@@ -75,4 +75,4 @@ Portrait `720×1280`, landscape `1280×720`. `sb.WIDTH` / `sb.HEIGHT` are always
 
 ## Next
 
-👉 [Timer](timer.md) · [`sb` helpers](sb.md) · [Code Reference](index.md)
+👉 [Timer](../components/timer.md) · [`sb` helpers](sb.md) · [Code Reference](index.md)

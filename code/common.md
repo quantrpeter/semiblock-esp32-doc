@@ -84,4 +84,4 @@ You do not need to repeat position, size, colours, or event wiring in Python. Ch
 
 ## Next
 
-👉 [Button](button.md) · [Label](label.md) · [Code Reference](index.md)
+👉 [Components](../components/index.md) · [Code Reference](index.md)

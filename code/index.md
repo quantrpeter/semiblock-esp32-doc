@@ -34,33 +34,7 @@ Rename freely in Properties (`btnReset`, `lblTitle`). The name must be a valid P
 
 ## Controls
 
-### Common (interactive)
-
-| Control | Typical calls | Events |
-| :--- | :--- | :--- |
-| [Button](button.md) | `ui.btn1_label.set_text("OK")` | `click`, `pressed`, `released`, `long_press` |
-| [Label](label.md) | `ui.lbl1.set_text("Hello")` | — |
-| [TextBox](textbox.md) | `ui.txt1.get_text()` | `text_changed`, `ready` |
-| [CheckBox](checkbox.md) | `ui.chk1.has_state(lv.STATE.CHECKED)` | `value_changed` |
-| [Switch](switch.md) | `ui.sw1.has_state(lv.STATE.CHECKED)` | `value_changed` |
-| [Slider](slider.md) | `ui.sld1.get_value()` / `set_value(n, 0)` | `value_changed`, `released` |
-| [Dropdown](dropdown.md) | `sb.selected_text(ui.dd1)` | `value_changed` |
-
-### Display
-
-| Control | Typical calls | Events |
-| :--- | :--- | :--- |
-| [Bar](bar.md) | `ui.bar1.set_value(n, 0)` | — |
-| [Arc](arc.md) | `ui.arc1.set_value(n)` | `value_changed` |
-| [LED](led.md) | `ui.led1.on()` / `.off()` / `.toggle()` | — |
-| [Panel](panel.md) | `ui.pnl1.set_style_bg_color(...)` | — |
-| [Image](image.md) | `sb.set_image(ui.img1, "logo.png")` | `click` |
-
-### Hardware
-
-| Control | Typical calls | Events |
-| :--- | :--- | :--- |
-| [Timer](timer.md) | `ui.tmr1.start()` / `.stop()` / `.interval = 200` | `tick` (no `e`) |
+One page per control (events, text, colour, value): **[Components](../components/index.md)**.
 
 Every visual control also has [position, size, colour, hide, and disable](common.md).
 

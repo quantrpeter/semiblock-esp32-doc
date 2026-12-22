@@ -82,7 +82,7 @@ ui.tmr1.start()          # enable and restart the interval
 ui.tmr1.stop()           # disable
 ```
 
-See [Timer](timer.md).
+See [Timer](../components/timer.md).
 
 ## Generated — do not call from `form1.py`
 

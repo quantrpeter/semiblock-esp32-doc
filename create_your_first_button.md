@@ -69,3 +69,9 @@ def btn2_click(e):
 **Run on Device:** Click **Run** in the toolbar or Device sidebar to upload and execute the updated application on your ESP32 board. Tapping **Reset** will now immediately reset the on-screen counter to `Clicked 0 times`.
 
 > ![](img/reset_video.gif){width=inherit}
+
+## Next Steps
+
+You now know how to add a control, set its properties, and write a click handler. The next page lists what you can put inside those event functions.
+
+👉 **[Next: What you can write in an event](writing_your_code.md)**

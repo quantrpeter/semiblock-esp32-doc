@@ -4,7 +4,7 @@ A SemiBlock project is a small set of files. You design each screen in a `.sbfor
 
 After you add Form2, the **SemiBlock ESP32: Project** tree looks like this:
 
-> ![](img/project_files.png){width=inherit}
+> ![](img/file.png){width=inherit}
 
 | File | What it is |
 | :--- | :--- |

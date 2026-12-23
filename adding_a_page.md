@@ -2,20 +2,16 @@
 
 A blank project starts with one screen: **Form1**. That is the page the app shows when the board boots. To build a multi-screen app, add another form in the GUI Builder. You do not create the files by hand.
 
-## Form1 is the start page
-
-Open `Form1.sbform`. The form switcher at the bottom of the designer shows **Form1 (Form, start)**.
-
-> ![](img/add_form_switcher.png){width=inherit}
-
-**start** means this form is shown first. Later forms (Form2, Form3, …) stay hidden until your code switches to them.
 
 ## Add a screen
 
 1. Open any `.sbform` file so the **SemiBlock GUI Builder** is visible.
+
+> ![](img/sbform.png){width=inherit}
+
 2. On the bottom form bar, click **+** (Add form).
 
-> ![](img/add_form_builder.png){width=inherit}
+> ![](img/add_form_switcher.png){width=inherit}
 
 3. Name the new form when prompted.
 

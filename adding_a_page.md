@@ -5,15 +5,15 @@ A blank project starts with one screen: **Form1**. That is the page the app show
 
 ## Add a screen
 
-1. Open any `.sbform` file so the **SemiBlock GUI Builder** is visible.
+Open any `.sbform` file so the **SemiBlock GUI Builder** is visible.
 
 > ![](img/sbform.png){width=inherit}
 
-2. On the bottom form bar, click **+** (Add form).
+On the bottom form bar, click **+** (Add form).
 
 > ![](img/add_form_switcher.png){width=inherit}
 
-3. Name the new form when prompted.
+Name the new form when prompted.
 
 If you leave the name as suggested, SemiBlock numbers them in order: **Form1**, **Form2**, **Form3**, and so on. You can type your own name (`Settings`, `Home`) as long as it starts with a letter and uses only letters, digits, and `_`.
 

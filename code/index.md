@@ -1,6 +1,6 @@
 # Code Reference
 
-Layout stays in the GUI Builder. This is the Python you put **inside an event** in `form1.py` (`def btn1_click(e):` and the others). Start with [What you can write in an event](../writing_your_code.md).
+Layout stays in the GUI Builder. This is the Python you put **inside an event** in that form's file (`form1.py` for Form1, `form2.py` for Form2). Which file is which: [Project files](../writing_your_code.md).
 
 Three names are already imported for you:
 
@@ -16,19 +16,19 @@ The **Name** field in Properties is the Python name. Prefixes are only a default
 
 | Control | Default name | You write |
 | :--- | :--- | :--- |
-| Button | `btn1` | `ui.btn1` and `ui.btn1_label` (the caption) |
-| Label | `lbl1` | `ui.lbl1` |
-| TextBox | `txt1` | `ui.txt1` |
-| CheckBox | `chk1` | `ui.chk1` |
-| Switch | `sw1` | `ui.sw1` |
-| Slider | `sld1` | `ui.sld1` |
-| Dropdown | `dd1` | `ui.dd1` |
-| Bar | `bar1` | `ui.bar1` |
-| Arc | `arc1` | `ui.arc1` |
-| LED | `led1` | `ui.led1` |
-| Panel | `pnl1` | `ui.pnl1` |
-| Image | `img1` | `ui.img1` |
-| Timer | `tmr1` | `ui.tmr1` |
+| [Button](../components/button.md) | `btn1` | `ui.btn1` and `ui.btn1_label` (the caption) |
+| [Label](../components/label.md) | `lbl1` | `ui.lbl1` |
+| [TextBox](../components/textbox.md) | `txt1` | `ui.txt1` |
+| [CheckBox](../components/checkbox.md) | `chk1` | `ui.chk1` |
+| [Switch](../components/switch.md) | `sw1` | `ui.sw1` |
+| [Slider](../components/slider.md) | `sld1` | `ui.sld1` |
+| [Dropdown](../components/dropdown.md) | `dd1` | `ui.dd1` |
+| [Bar](../components/bar.md) | `bar1` | `ui.bar1` |
+| [Arc](../components/arc.md) | `arc1` | `ui.arc1` |
+| [LED](../components/led.md) | `led1` | `ui.led1` |
+| [Panel](../components/panel.md) | `pnl1` | `ui.pnl1` |
+| [Image](../components/image.md) | `img1` | `ui.img1` |
+| [Timer](../components/timer.md) | `tmr1` | `ui.tmr1` |
 
 Rename freely in Properties (`btnReset`, `lblTitle`). The name must be a valid Python identifier.
 

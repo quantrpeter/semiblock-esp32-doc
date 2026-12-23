@@ -1,6 +1,6 @@
 # Components
 
-You draw these in the GUI Builder. From an **event** in `form1.py` you only change them. Each page lists the events and the parameters you can set (text, colour, value, hide, …).
+You draw these in the GUI Builder. From an **event** in that form's code (`form1.py` for Form1, `form2.py` for Form2) you only change them. Each page lists the events and the parameters you can set (text, colour, value, hide, …).
 
 Names below are the designer defaults (`btn1`, `lbl1`, …). Use whatever **Name** you set in Properties.
 
@@ -34,4 +34,4 @@ Names below are the designer defaults (`btn1`, `lbl1`, …). Use whatever **Name
 | :--- | :--- | :--- |
 | [Timer](timer.md) | `ui.tmr1` | `tmr1_tick()` (no `e`) |
 
-Back to [What you can write in an event](../writing_your_code.md).
+Back to [Project files](../writing_your_code.md).

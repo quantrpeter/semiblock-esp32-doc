@@ -1,290 +1,69 @@
-# What you can write in an event
+# Project files
 
-You design the screen in the **GUI Builder**: drag controls, set colours, size and text in Properties. You do **not** create controls in Python.
+A SemiBlock project is a small set of files. You design each screen in a `.sbform` file, and you write that screen's events in the matching `.py` file. SemiBlock writes the layout files for you.
 
-The only code you write is inside **event functions** in `form1.py`. Double-click a control (or use the Events tab) and SemiBlock opens a function like this:
+After you add Form2, the **SemiBlock ESP32: Project** tree looks like this:
+
+> ![](img/project_files.png){width=inherit}
+
+| File | What it is |
+| :--- | :--- |
+| `Form1.sbform` | Designer for Form1. Marked **start form** — the page the app opens on. |
+| `form1.py` | **Your code** for Form1. Button clicks and other events on that screen go here. |
+| `form1_ui.py` | Generated layout for Form1. Read-only. Do not edit. |
+| `Form2.sbform` | Designer for Form2. |
+| `form2.py` | **Your code** for Form2. Events on Form2 go here, not in `form1.py`. |
+| `form2_ui.py` | Generated layout for Form2. Read-only. Do not edit. |
+| `main.py` | Starts the app and shows the start form. |
+| `sbproject.json` | Project settings: board, and the list of forms. |
+
+The same pattern continues if you add Form3: `Form3.sbform`, `form3.py`, `form3_ui.py`.
+
+## One screen, three files
+
+Every form has three files. The form **Name** decides the file names. `Form2` becomes `form2.py` (the name in lower case).
+
+### `Form1.sbform` — the designer
+
+Opening this file launches the GUI Builder. Drag controls, set colours and text in Properties, and pick events here. This is the layout, not the Python.
+
+Form1 is created with the project and is the **start form**. Extra screens (`Form2.sbform`, …) appear when you click **+** on the form bar. See [Adding a Page](adding_a_page.md).
+
+### `form1.py` — event code for Form1
+
+This is the only Form1 file you write in. Double-click a control on Form1 (or use the Events tab) and SemiBlock opens a function here:
 
 ```python
 def btn1_click(e):
     pass
 ```
 
-Replace `pass` with your logic. This page is what belongs there.
+Replace `pass` with your logic. A Label named `lbl1` on this form is `ui.lbl1`.
 
-The **Name** of a control in Properties is how you talk to it: a Label named `lbl1` is `ui.lbl1`.
+`form2.py` is the same idea for Form2. A button on Form2 gets its handler in `form2.py`. Code in `form1.py` cannot see controls on Form2; switch screens with `sb.show_form("Form2")` instead.
 
----
+### `form1_ui.py` — generated, read-only
 
-## 1. Change text on the screen
+SemiBlock rewrites this file whenever you save the designer. It builds the controls (position, size, colours, text). The lock icon in the project tree means **do not edit it** — the next save from the GUI Builder overwrites your changes.
 
-```python
-ui.lbl1.set_text("Hello")
-ui.lbl1.set_text("Clicked %d times" % count)
+`form2_ui.py` is the generated layout for Form2.
 
-ui.btn1_label.set_text("Stop")   # Button caption (not ui.btn1.set_text)
-ui.txt1.set_text("")             # clear a TextBox
-```
+## The other project files
 
-Read text back:
+* **`main.py`** — entry point. The board runs this on boot. It loads the start form (Form1). You normally leave it alone; SemiBlock updates it when you add or remove a form.
+* **`sbproject.json`** — board target and form list. Edited by the designer, not by hand.
+* **`doc`** — short note of the board this project was created for (for example *Waveshare ESP32-S3-Touch-LCD-3.5B*).
 
-```python
-name = ui.txt1.get_text()
-ui.lbl1.set_text("Hi, " + name)
-```
+## Where to write what
 
----
+| You want to… | Open |
+| :--- | :--- |
+| Move a button, change its caption or colour | `Form1.sbform` (or `Form2.sbform`) |
+| Run code when that button is tapped | `form1.py` if the button is on Form1, `form2.py` if it is on Form2 |
+| Change how a control is created | Don't — edit the designer. `form1_ui.py` will be regenerated. |
 
-## 2. Remember a value between taps
+## Next Steps
 
-Use a **global** variable above the functions. The blank project already does this with `count`.
+Each control has its own events and the values you can change from those handlers (text, colour, on/off, and the rest).
 
-```python
-count = 0
-
-
-def btn1_click(e):
-    global count
-    count += 1
-    ui.lbl1.set_text("Clicked %d times" % count)
-
-
-def btn2_click(e):
-    global count
-    count = 0
-    ui.lbl1.set_text("Clicked 0 times")
-```
-
-Without `global count`, Python would create a new local `count` and the label would be wrong.
-
----
-
-## 3. Read a Slider, Arc, or Bar
-
-```python
-n = ui.sld1.get_value()          # 0–100, or whatever range you set
-ui.lbl1.set_text("Level %d" % n)
-ui.bar1.set_value(n, 0)          # copy it onto a Bar (0 = no animation)
-ui.arc1.set_value(n)
-```
-
-Always pass **`0`** as the second argument of `set_value` on Slider and Bar. Do not write `lv.ANIM.OFF`.
-
-Put this in `sld1_value_changed(e)` so it runs while the user drags.
-
----
-
-## 4. Turn an LED on or off
-
-```python
-ui.led1.on()
-ui.led1.off()
-ui.led1.toggle()
-ui.led1.set_color(lv.color_hex(0x00FF00))
-ui.led1.set_brightness(255)      # 0–255
-```
-
----
-
-## 5. Ask if a Switch or CheckBox is on
-
-There is no `is_checked()`. Use this:
-
-```python
-if ui.sw1.has_state(lv.STATE.CHECKED):
-    ui.led1.on()
-else:
-    ui.led1.off()
-```
-
-Turn one on or off from code:
-
-```python
-ui.chk1.add_state(lv.STATE.CHECKED)
-ui.chk1.remove_state(lv.STATE.CHECKED)
-```
-
-Typical place: `sw1_value_changed(e)` or `chk1_value_changed(e)`.
-
----
-
-## 6. Read a Dropdown
-
-```python
-choice = sb.selected_text(ui.dd1)    # "Option 2"
-index = ui.dd1.get_selected()        # 0, 1, 2, ...
-ui.lbl1.set_text("You picked " + choice)
-```
-
-Do **not** use `get_selected_str()`. It does not return a normal string.
-
-Typical place: `dd1_value_changed(e)`.
-
----
-
-## 7. Hide, show, or grey out a control
-
-```python
-ui.btn1.add_flag(lv.obj.FLAG.HIDDEN)       # hide
-ui.btn1.remove_flag(lv.obj.FLAG.HIDDEN)    # show
-
-ui.btn1.add_state(lv.STATE.DISABLED)       # grey out, no taps
-ui.btn1.remove_state(lv.STATE.DISABLED)
-```
-
----
-
-## 8. Change colour while the app runs
-
-```python
-ui.lbl1.set_style_text_color(lv.color_hex(0xFFFFFF), 0)
-ui.btn1.set_style_bg_color(lv.color_hex(0xEA3E58), 0)
-ui.bar1.set_style_bg_color(lv.color_hex(0x22C55E), lv.PART.INDICATOR)
-ui.lbl1.set_style_text_font(sb.font(24), 0)
-```
-
-`lv.color_hex(0xRRGGBB)` is the same hex as the colour picker, without `#`. The last `0` means “this control, normal look”. Bar / Slider fill uses `lv.PART.INDICATOR`.
-
-Leave layout (X, Y, size) to the designer unless you really need to move something at run time (`ui.btn1.set_pos(80, 160)`).
-
----
-
-## 9. Switch to another form
-
-Add the form with **+** in the designer first. Then, in a click handler:
-
-```python
-def btn_next_click(e):
-    sb.show_form("Form2")
-```
-
-Use the form **Name** (`Form2`), not the file name. The other form keeps its text and slider values while it is hidden.
-
-Optional start-up hooks (no `e`):
-
-```python
-def form_load():
-    # once, the first time this form appears
-    ui.lbl1.set_text("Ready")
-
-
-def form_show():
-    # every time this form appears
-    pass
-```
-
----
-
-## 10. Change a picture
-
-Put `logo.png` in the project. Set it on the Image in Properties, or in an event:
-
-```python
-sb.set_image(ui.img1, "logo.png")
-```
-
-png / jpg / bmp. On the board the file is called by **file name only** (`logo.png`), not `images/logo.png`.
-
----
-
-## 11. Run code on a clock (Timer)
-
-Drop a **Timer** from the Hardware list (it is invisible on the canvas). Double-click it. The handler has **no `e`**:
-
-```python
-def tmr1_tick():
-    ui.led1.toggle()
-```
-
-```python
-ui.tmr1.interval = 200     # milliseconds
-ui.tmr1.stop()
-ui.tmr1.start()
-```
-
----
-
-## 12. Print to the serial monitor
-
-```python
-print("btn1 clicked", count)
-```
-
-Open **Serial monitor** in the SemiBlock sidebar to see it. If your handler crashes, the error is printed here and the screen keeps running.
-
----
-
-## 13. Ordinary MicroPython
-
-Inside an event you can use normal Python: `if`, `for`, lists, `import time`, `import math`. Keep work short — a handler that runs for a long time freezes the touch screen.
-
-```python
-import time
-
-def tmr_clock_tick():
-    s = time.ticks_ms() // 1000
-    ui.lbl1.set_text("%02d:%02d:%02d" % (s // 3600, (s // 60) % 60, s % 60))
-```
-
-On an **M5Stack Tab5** you can also read the battery, IMU, and backlight — see [Tab5 extras](code/tab5.md). Component pages: [Components](components/index.md).
-
----
-
-## Which event runs?
-
-Double-click the control, or pick it in the Events tab. Names are `<control>_<event>`:
-
-| Control | Function you fill in | When it runs |
-| :--- | :--- | :--- |
-| Button | `btn1_click(e)` | tap |
-| Button | `btn1_pressed(e)` / `btn1_released(e)` / `btn1_long_press(e)` | touch / lift / hold |
-| TextBox | `txt1_text_changed(e)` | each key |
-| TextBox | `txt1_ready(e)` | OK on the keyboard |
-| CheckBox / Switch / Dropdown | `chk1_value_changed(e)` | value changed |
-| Slider | `sld1_value_changed(e)` | while dragging |
-| Slider | `sld1_released(e)` | finger up |
-| Arc | `arc1_value_changed(e)` | drag or `set_value` |
-| Image | `img1_click(e)` | tap the picture |
-| Timer | `tmr1_tick()` | every interval (**no `e`**) |
-| Form | `form_load()` | first show (**no `e`**) |
-
-Label, Bar, LED, and Panel have **no** events. Change them from another control's handler (`btn1_click` sets `ui.lbl1` and `ui.led1`).
-
-One page per control (events, text, colour, and the other parameters you can set from code): **[Components](components/index.md)**.
-
----
-
-## Copy-paste starter
-
-```python
-count = 0
-
-
-def btn1_click(e):
-    global count
-    count += 1
-    ui.lbl1.set_text("Clicked %d times" % count)
-    print("btn1 clicked", count)
-
-
-def sld1_value_changed(e):
-    n = ui.sld1.get_value()
-    ui.lbl1.set_text("Level %d" % n)
-    ui.bar1.set_value(n, 0)
-
-
-def sw1_value_changed(e):
-    if ui.sw1.has_state(lv.STATE.CHECKED):
-        ui.led1.on()
-    else:
-        ui.led1.off()
-
-
-def dd1_value_changed(e):
-    ui.lbl1.set_text(sb.selected_text(ui.dd1))
-
-
-def btn_next_click(e):
-    sb.show_form("Form2")
-```
-
-Per control: [Components](components/index.md).
+👉 **[Next: Components](components/index.md)**

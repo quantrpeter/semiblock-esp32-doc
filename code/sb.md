@@ -99,4 +99,4 @@ See [Timer](../components/timer.md).
 
 ## Next
 
-👉 [Forms and navigation](form.md) · [Common control methods](common.md) · [All controls](index.md)
+👉 [Forms and navigation](form.md) · [Common control methods](common.md) · [Components](../components/index.md)

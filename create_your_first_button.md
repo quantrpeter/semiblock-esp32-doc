@@ -72,6 +72,6 @@ def btn2_click(e):
 
 ## Next Steps
 
-You now know how to add a control, set its properties, and write a click handler. The next page lists what you can put inside those event functions.
+You now know how to add a control, set its properties, and write a click handler. The next page adds a second screen to the project.
 
-👉 **[Next: What you can write in an event](writing_your_code.md)**
+👉 **[Next: Adding a Page](adding_a_page.md)**
